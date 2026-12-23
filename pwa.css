@@ -1,0 +1,13 @@
+/* PWA additions; original portal layout remains in index.html. */
+body { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+#portalMount { width:100%; }
+#portalMount:empty { display:none; }
+#loginBox { min-height:100vh; min-height:100dvh; }
+#loginBox .login-card { max-width:100%; }
+#loginBox .login-card button:disabled { opacity:.55; cursor:not-allowed; }
+#loginBox .login-card .pwa-install { margin-top:12px; background:transparent; color:#ffff00; border:1px solid #ffff00; }
+.pwa-hint { font-size:13px; color:#ccc; line-height:1.5; margin:10px 0; }
+[hidden] { display:none!important; }
+#siteConteudo a[aria-disabled="true"] { opacity:.65; cursor:not-allowed; }
+@media(max-width:600px){ #audit-modal section > div:first-child { grid-template-columns: repeat(2,minmax(0,1fr))!important; } }
+#loginBox { padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right)); }
