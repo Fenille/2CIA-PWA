@@ -8,7 +8,7 @@
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     button.hidden = !deferredPrompt;
     hint.hidden = !ios;
-    if (ios) hint.textContent = "No Safari, toque em Compartilhar → Adicionar à Tela de Início.";
+    if (ios) hint.textContent = "No Safari, toque em Compartilhar → Adicionar à Tela de Início e, se disponível, ative Abrir como App da Web.";
   }
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; update(); });
   button.addEventListener("click", async () => {

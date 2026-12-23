@@ -1,27 +1,34 @@
-// Cache exclusively the public app icon. NEVER intercept navigations, Firebase,
-// portal documents, photos, audit, POST requests or third-party URLs.
+// Online-only portal. No page, login, audit or external link cache.
 const prefix = '2cia-pwa-icons:' + self.registration.scope + ':';
-const cacheName = prefix + 'v1';
-const assets = ['icons/icon-192.png','icons/icon-512.png','icons/icon-180.png']
+const name = prefix + 'v2-original';
+const urls = ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png']
   .map(path => new URL(path, self.registration.scope).href);
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(cacheName);
-    for (const url of assets) {
-      const response = await fetch(url, {cache:'reload', redirect:'error'});
-      if (!response.ok || response.redirected) throw new Error('Ícone não disponível');
-      await cache.put(url,response);
+    // Only application icon assets can be cached, and never redirected responses.
+    const cache = await caches.open(name);
+    for (const url of urls) {
+      try {
+        const response = await fetch(url, {cache: 'reload', redirect: 'error'});
+        if (response.ok && !response.redirected) await cache.put(url, response);
+      } catch (_) {}
     }
     await self.skipWaiting();
   })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    for (const name of await caches.keys()) if (name.startsWith(prefix) && name !== cacheName) await caches.delete(name);
+    for (const key of await caches.keys()) {
+      if (key.startsWith(prefix) && key !== name) await caches.delete(key);
+    }
     await self.clients.claim();
   })());
 });
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET' || event.request.mode === 'navigate' || !assets.includes(event.request.url)) return;
-  event.respondWith(caches.open(cacheName).then(cache => cache.match(event.request.url)).then(response => response || fetch(event.request)));
+  if (event.request.method !== 'GET' || event.request.mode === 'navigate' ||
+      !urls.includes(event.request.url)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(name);
+    return (await cache.match(event.request)) || fetch(event.request);
+  })());
 });
