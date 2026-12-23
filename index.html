@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Gestão 2ª Cia do 18º BPM/I</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão 2ª Cia do 18º BPM/I — Novo Layout</title>
   <style>
     :root{
       --amarelo:#FFFF00;
@@ -1094,36 +1094,733 @@
     }
     .destaque-slide img{object-fit:contain;}
   </style>
-
   <meta name="theme-color" content="#000000">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Gestão 2ª Cia">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./icons/icon-180.png">
-  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./pwa.css">
 </head>
 <body class="layout-dashboard">
-  <div id="loginBox" style="display:flex">
-    <div class="login-card">
-      <h1>Acesso Restrito</h1>
-      <p>Ambiente interno da 2ª Companhia</p>
-      <form id="loginForm" action="#" method="post">
-        <div id="loginFields">
-          <input id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Usuário" aria-label="Usuário" required disabled>
-          <input id="senha" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required disabled>
+<!-- Versão autossuficiente: todas as imagens estão incorporadas neste arquivo. -->
+
+<!-- Login -->
+<div id="loginBox">
+  <div class="login-card">
+    <h1>Acesso Restrito</h1>
+    <p>Ambiente interno da 2ª Companhia – informe usuário e senha</p>
+    <form id="formLogin">
+      <input id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Usuário" required>
+      <input id="senha" autocomplete="current-password" type="password" placeholder="Senha" required>
+      <button type="submit">Entrar</button>
+      <div class="erro" id="erro"></div>
+    </form>
+    <div class="pwa-install">
+      <button id="installPwa" type="button" hidden>Instalar aplicativo</button>
+      <p id="installHint" hidden></p>
+    </div>
+    <footer>&copy; 2026 - 18º BPM/I • Uso interno</footer>
+  </div>
+</div>
+
+<!-- Conteúdo do site (oculto até login) -->
+<div id="siteConteudo">
+  <div class="app-shell">
+    <div class="frame">
+      <!-- Cabeçalho -->
+      <header class="frame-header">
+        <div class="header-top-row">
+          <div class="header-left">
+            <div class="header-text">
+            <h1 class="titulo-sistema">Gestão 2ª Cia do 18º BPM/I</h1>
+            <p class="subtitulo-sistema">
+              Sistema de gestão operacional e administrativa com acesso controlado.
+            </p>
+            </div>
+          </div>
+          <div class="header-brand">
+            <img src="icone-b30d979b12f6.webp" alt="Brasão 18º BPM/I" class="brasao-header">
+          </div>
+          <div class="header-right">
+            <span class="badge-sistema">Sistema de Gestão • Uso Interno</span>
+            <!-- botões de topo (registro / sair) -->
+            <div class="top-actions">
+              <button id="btn-audit-open" class="btn sec" style="display:none">Registro de Acessos</button>
+              <button onclick="sair()" class="btn">Sair</button>
+            </div>
+          </div>
         </div>
-        <button id="loginButton" type="submit" disabled>Entrar</button>
-      </form>
-      <div class="erro" id="erro" role="status" aria-live="polite">Verificando configuração…</div>
-      <button id="installPwa" class="pwa-install" type="button" hidden>Instalar aplicativo</button>
-      <p id="installHint" class="pwa-hint" hidden></p>
-      <footer>&copy; 2026 - 18º BPM/I • Uso interno</footer>
+
+        <div class="context-bar">
+          <span>2ª Companhia</span>
+          <span class="context-dot"></span>
+          <span>18º BPM/I – Policiamento Ostensivo</span>
+          <span class="context-dot"></span>
+          <span>Ambiente monitorado de acessos</span>
+        </div>
+      </header>
+
+      <!-- Banner topo -->
+      <section class="hero-section">
+        <div class="banner-box">
+          <img src="icone-479c9d97e36e.webp" class="banner" alt="Topo 18º BPM/I">
+        </div>
+      </section>
+
+      <!-- Conteúdo principal -->
+      <main>
+        <!-- Atalhos -->
+        <section class="modulos-section">
+          <h2 class="section-title">Módulos de Trabalho</h2>
+          <p class="section-sub">
+            Acesse as planilhas e pastas operacionais da 2ª Companhia de forma rápida e organizada.
+          </p>
+          <div class="link-section">
+            <a class="link-card" href="https://fenille.github.io/estatistica/" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Análise criminal">
+                <figcaption class="caption"><strong>Análise Criminal</strong></figcaption>
+              </figure>
+            </a>
+            <a class="link-card" href="https://18bpmi.github.io/resultados/" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Inserção QAP">
+                <figcaption class="caption"><strong>Inserção QAP</strong></figcaption>
+              </figure>
+  </a>
+            <a class="link-card" href="https://fenille.github.io/arearural/" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Ordens de Serviço">
+                <figcaption class="caption"><strong>RURAL MARTINÓPOLIS</strong></figcaption>
+              </figure>
+              </a>
+            <a class="link-card" href="https://fenille.github.io/mariadapenha/" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Ordens de Serviço">
+                <figcaption class="caption"><strong>PATRULHA MARIA DA PENHA</strong></figcaption>
+              </figure>
+            </a>
+             <a class="link-card" href="https://drive.google.com/drive/folders/1xxyhzChozUNIYozhkGogJ4KkYixGolxr?usp=sharing" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Ordens de Serviço">
+                <figcaption class="caption"><strong>Ordens de Serviço</strong></figcaption>
+              </figure>
+            </a>
+            <a class="link-card" href="https://docs.google.com/spreadsheets/d/1_zKAEUIgF3DDnoMevwvCrqaIh-WtNQLvO2SQXovu_eU/edit?usp=sharing" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="QAP CMT FRAÇÃO">
+                <figcaption class="caption"><strong>QAP CMT FRAÇÃO</strong></figcaption>
+              </figure>
+            </a>
+            <a class="link-card" href="https://fenille.github.io/frota/" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Mapa de Viaturas">
+                <figcaption class="caption"><strong>Mapa de Viaturas</strong></figcaption>
+              </figure>
+            </a>
+            <a class="link-card" href="https://fenille.github.io/audiencias/" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Consulta de Audiências">
+                <figcaption class="caption"><strong>Consulta de Audiências</strong></figcaption>
+              </figure>
+            </a>
+            <a class="link-card" href="https://fenille.github.io/logistica/" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Controle de materiais">
+                <figcaption class="caption"><strong>Controle de materiais</strong></figcaption>
+              </figure>
+            </a>
+            <a class="link-card" href="https://docs.google.com/spreadsheets/d/1BJcYe9m4GlRPfonB_W-LmM8ivXj1J2SG2QUO3hMnPeE/edit?usp=sharing" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Planejamento DEJEM">
+                <figcaption class="caption"><strong>Planejamento DEJEM</strong></figcaption>
+              </figure>
+            </a>
+            <a class="link-card" href="https://drive.google.com/drive/folders/1U_z4u6RuZcPWkgD3hQbueoDJdTgxXs8U?usp=sharing" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Escalas">
+                <figcaption class="caption"><strong>ESCALAS</strong></figcaption>
+              </figure>
+            </a>
+            <a class="link-card" href="https://docs.google.com/forms/d/e/1FAIpQLSc8JEKHMHQZ8gOjFSE32TUYyQdcfjUx6MX2RHyN2NU7vjVjDA/viewform" target="_blank">
+              <figure>
+                <img src="icone-f7ab91610d55.webp" alt="Planilhas Dejem">
+                <figcaption class="caption"><strong>PLANILHAS DEJEM/DELEGADA</strong></figcaption>
+              </figure>
+            </a>
+      
+            </a>
+          </div>
+        </section>
+
+        <!-- Destaques do mês -->
+        <section class="destaque-section" aria-labelledby="titulo-destaques">
+          <h2 class="section-title destaque-title" id="titulo-destaques">Destaques do mês</h2>
+          <p class="section-sub">Reconhecimento aos policiais e às ações que se destacaram na 2ª Companhia.</p>
+          <div class="destaque-banner" id="destaqueSlideshow" role="region" aria-roledescription="carrossel" aria-label="Destaques do mês" tabindex="0">
+            <figure class="destaque-slide active">
+              <img src="destaque-pm-novembro.webp" alt="Policiais do mês de novembro: CB PM Fernando e SD PM Simões" loading="eager">
+              <figcaption class="destaque-caption">Policiais do mês • Novembro 2026</figcaption>
+            </figure>
+            <figure class="destaque-slide">
+              <img src="destaque-ocorrencia-novembro.webp" alt="Ocorrência destaque do mês de novembro: CB PM Da Silva e SD PM Taimis" loading="lazy">
+              <figcaption class="destaque-caption">Ocorrência destaque • Novembro 2026</figcaption>
+            </figure>
+
+            <button class="destaque-arrow prev" id="destaquePrev" type="button" aria-label="Destaque anterior">&#10094;</button>
+            <button class="destaque-arrow next" id="destaqueNext" type="button" aria-label="Próximo destaque">&#10095;</button>
+            <div class="destaque-dots" id="destaqueDots" aria-label="Selecionar destaque"></div>
+            <div class="destaque-progress" id="destaqueProgress" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- Galeria / Slideshow -->
+        <section class="galeria-section">
+          <h2 class="section-title">Galeria de fotos</h2>
+          <p class="section-sub">
+            Registros das principais operações e ações da 2ª Companhia.
+          </p>
+          <div class="slideshow-wrap">
+            <div class="slideshow" id="slideshow">
+              <figure class="slide active"><img src="icone-27f4bf49e117.webp" alt=""></figure>
+              <figure class="slide"><img src="icone-2363d87c0410.webp" alt=""></figure>
+              <figure class="slide"><img src="icone-09bc0da14581.webp" alt=""></figure>
+              <figure class="slide"><img src="icone-8fc1a5aa3d26.webp" alt=""></figure>
+              <figure class="slide"><img src="icone-f17b90b6e45d.webp" alt=""></figure>
+              <figure class="slide"><img src="icone-7ca19a8bb1cb.webp" alt=""></figure>
+              <figure class="slide"><img src="icone-e6441d39b195.webp" alt=""></figure>
+              <figure class="slide"><img src="icone-ef2387ae1822.webp" alt=""></figure>
+              <figure class="slide"><img src="icone-078aad269fc2.webp" alt=""></figure>
+
+              <button class="arrow left" id="prev">&#10094;</button>
+              <button class="arrow right" id="next">&#10095;</button>
+              <div class="dots" id="dots"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="frame-footer">
+        &copy; 2026 - 18º Batalhão da Polícia Militar do Interior • 2ª Companhia
+      </div>
     </div>
   </div>
-  <div id="portalMount"></div>
-  <script type="module" src="./app.js"></script>
+</div>
+
+<!-- ===== Modal do Registro de Acessos ===== -->
+<dialog id="audit-modal">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #333">
+    <strong style="font-size:18px">Registro de Acessos</strong>
+    <button id="audit-close" class="btn sec">Fechar</button>
+  </header>
+
+  <section style="padding:12px 20px;display:grid;gap:12px">
+    <!-- Filtros -->
+    <div style="display:grid;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end">
+      <div style="grid-column:span 2">
+        <label for="fil-user">Usuário</label>
+        <input id="fil-user" placeholder="ex.: fenille" style="width:100%;padding:6px;background:#111;color:#FFFF00;border:1px solid #333;border-radius:8px">
+      </div>
+      <div>
+        <label for="fil-event">Evento</label>
+        <select id="fil-event" style="width:100%;padding:6px;background:#111;color:#FFFF00;border:1px solid #333;border-radius:8px">
+          <option value="">(todos)</option>
+          <option>login_sucesso</option>
+          <option>login_falha</option>
+          <option>login_bloqueado</option>
+          <option>logout</option>
+          <option>auto_logout_inatividade</option>
+          <option>sessao_expirada</option>
+          <option>acesso_negado</option>
+        </select>
+      </div>
+      <div>
+        <label for="fil-d1">De</label>
+        <input id="fil-d1" type="date" style="width:100%;padding:6px;background:#111;color:#FFFF00;border:1px solid #333;border-radius:8px">
+      </div>
+      <div>
+        <label for="fil-d2">Até</label>
+        <input id="fil-d2" type="date" style="width:100%;padding:6px;background:#111;color:#FFFF00;border:1px solid #333;border-radius:8px">
+      </div>
+      <div>
+        <button id="fil-aplicar" class="btn sec" style="width:100%;">Aplicar</button>
+      </div>
+      <div>
+        <button id="fil-limpar" class="btn sec" style="width:100%;">Limpar filtros</button>
+      </div>
+    </div>
+
+    <!-- Ações -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="audit-export-csv"  class="btn sec">Exportar CSV</button>
+      <button id="audit-export-json" class="btn sec">Exportar JSON</button>
+      <button id="audit-clear"       class="btn sec" style="margin-left:auto;background:#330000;border-color:#990000;color:#FFFF00">Limpar Registro</button>
+    </div>
+
+    <!-- Tabela -->
+    <div style="max-height:55vh;overflow:auto;border:1px solid #222;border-radius:10px">
+      <table id="audit-table" style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr style="background:#111">
+            <th style="text-align:left;padding:8px;border-bottom:1px solid #222">Data/Hora</th>
+            <th style="text-align:left;padding:8px;border-bottom:1px solid #222">Usuário</th>
+            <th style="text-align:left;padding:8px;border-bottom:1px solid #222">Role</th>
+            <th style="text-align:left;padding:8px;border-bottom:1px solid #222">Evento</th>
+            <th style="text-align:left;padding:8px;border-bottom:1px solid #222">Detalhes</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</dialog>
+
+<script>
+/* ================== Login e usuários ================== */
+const usuarios = {
+  "fenille": "Tatico25",
+  "analista": "ocorrencia#destaque",
+
+  "140965": "140965",
+  "picinin": "picinin",
+  "139041": "139041",
+  "963863": "963863",
+  "118072": "118072",
+  "894464": "894464",
+  "991296": "991296",
+  "991315": "991315",
+  "126604": "126604",
+  "130273": "130273",
+  "133736": "133736",
+  "138402": "138402",
+  "963846": "963846",
+  "963897": "963897",
+  "103364": "103364",
+  "151785": "151785",
+  "961846": "961846",
+  "975829": "975829",
+  "980369": "980369",
+  "982571": "982571",
+  "991278": "991278",
+  "992151": "992151",
+  "992207": "992207",
+  "992214": "992214",
+  "100153": "100153",
+  "102633": "102633",
+  "104690": "104690",
+  "106001": "106001",
+  "106080": "106080",
+  "106109": "106109",
+  "107785": "107785",
+  "108753": "108753",
+  "109812": "109812",
+  "110206": "110206",
+  "110251": "110251",
+  "110263": "110263",
+  "110272": "110272",
+  "110304": "110304",
+  "110306": "110306",
+  "110312": "110312",
+  "113857": "113857",
+  "114004": "114004",
+  "118350": "118350",
+  "118634": "118634",
+  "119457": "119457",
+  "120145": "120145",
+  "122385": "122385",
+  "124948": "124948",
+  "125817": "125817",
+  "126213": "126213",
+  "129261": "129261",
+  "132800": "132800",
+  "132223": "132223",
+  "133069": "133069",
+  "134504": "134504",
+  "134775": "134775",
+  "137016": "137016",
+  "139093": "139093",
+  "139544": "139544",
+  "140839": "140839",
+  "141128": "141128",
+  "141321": "141321",
+  "141366": "141366",
+  "141549": "141549",
+  "143540": "143540",
+  "144106": "144106",
+  "144384": "144384",
+  "145843": "145843",
+  "145903": "145903",
+  "145988": "145988",
+  "148491": "148491",
+  "148512": "148512",
+  "151742": "151742",
+  "152845": "152845",
+  "156453": "156453",
+  "157284": "157284",
+  "170571": "170571",
+  "171625": "171625",
+  "180445": "180445",
+  "190996": "190996",
+  "192457": "192457",
+  "147082": "147082",
+  "147780": "147780",
+  "149091": "149091",
+  "150933": "150933",
+  "150934": "150934",
+  "151188": "151188",
+  "154870": "154870",
+  "155436": "155436",
+  "156189": "156189",
+  "156472": "156472",
+  "156579": "156579",
+  "157853": "157853",
+  "161839": "161839",
+  "162276": "162276",
+  "171268": "171268",
+  "171729": "171729",
+  "180904": "180904",
+  "191753": "191753",
+  "193398": "193398",
+  "127971": "127971",
+  "191234": "191234",
+  "191921": "191921",
+  "104547": "104547",
+  "972381": "972381",
+  "192696": "192696"
+};
+
+const loginBox = document.getElementById("loginBox");
+const siteConteudo = document.getElementById("siteConteudo");
+const erro = document.getElementById("erro");
+const btnAuditOpen = document.getElementById("btn-audit-open");
+
+const userStored = sessionStorage.getItem("authUser_2cia_pwa");
+if (userStored) {
+  mostrarSite(userStored);
+} else {
+  loginBox.style.display = "flex";
+}
+
+document.getElementById("formLogin").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const uRaw = document.getElementById("usuario").value.trim();
+  const u = uRaw.toLowerCase();
+  const s = document.getElementById("senha").value;
+
+  if (usuarios[u] && usuarios[u] === s) {
+    sessionStorage.setItem("authUser_2cia_pwa", u);
+    pushLog("login_sucesso", { user: u });
+    mostrarSite(u);
+    registrarAcesso({ usuario: u, sucesso: true, extra: 'login_ok', evento: 'login_sucesso' });
+  } else {
+    erro.textContent = "Usuário ou senha incorretos.";
+    pushLog("login_falha", { user: u });
+    registrarAcesso({ usuario: u || '(vazio)', sucesso: false, extra: 'senha_invalida', evento: 'login_falha' });
+  }
+});
+
+function mostrarSite(u){
+  loginBox.style.display = "none";
+  siteConteudo.style.display = "block";
+
+  if (u === "fenille" || u === "analista") {
+    btnAuditOpen.style.display = "inline-block";
+  } else {
+    btnAuditOpen.style.display = "none";
+  }
+}
+
+function sair() {
+  const u = sessionStorage.getItem("authUser_2cia_pwa");
+  if (u) {
+    pushLog("logout", { user: u });
+    registrarAcesso({ usuario: u, sucesso: true, extra: 'logout', evento: 'logout' });
+  }
+  sessionStorage.removeItem("authUser_2cia_pwa");
+  location.reload();
+}
+
+/* ================== Registro de Acessos ================== */
+const KEY_LOG = "gestao18_auditlog_2cia_pwa";
+function salvar(key, obj){ localStorage.setItem(key, JSON.stringify(obj)); }
+function ler(key, def=null){ try { return JSON.parse(localStorage.getItem(key)) ?? def; } catch { return def; } }
+
+function deviceInfo(){
+  return {
+    ua: navigator.userAgent,
+    lang: navigator.language,
+    scr: `${window.screen?.width ?? '?'}x${window.screen?.height ?? '?'}`,
+    tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'local',
+  };
+}
+function pushLog(evento, extra={}){
+  const logs = ler(KEY_LOG, []);
+  logs.push({
+    ts: new Date().toISOString(),
+    evento,
+    role: extra.role || "-",
+    ...extra,
+    ...deviceInfo()
+  });
+  salvar(KEY_LOG, logs.slice(-2000));
+}
+
+/* ===== Integração com Google Sheets ===== */
+const AUDIT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwMJGNOgtKFLTp7RJKFgFE_j_5UbvX196uEj21_MI3l524flrc9fXgVZkTszr26SH8MFg/exe';
+
+async function logAcessoRemoto({ usuario, sucesso, page = location.pathname, extra = '', evento = '' }) {
+  if (location.protocol === 'file:' || !navigator.onLine) return false;
+  try {
+    const payload = {
+      usuario: String(usuario || '').trim(),
+      sucesso: !!sucesso,
+      userAgent: navigator.userAgent,
+      page,
+      extra: extra || evento || ''
+    };
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2500);
+    await fetch(AUDIT_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    clearTimeout(timeout);
+    return true;
+  } catch (e) {
+    console.warn('Falha ao registrar no servidor:', e);
+    return false;
+  }
+}
+
+async function registrarAcesso({ usuario, sucesso, extra = '', evento = '' }) {
+  await logAcessoRemoto({ usuario, sucesso, extra, evento });
+}
+
+/* ===== UI do modal de auditoria ===== */
+const $auditModal = document.querySelector("#audit-modal");
+const $auditClose = document.querySelector("#audit-close");
+const $auditTbl   = document.querySelector("#audit-table tbody");
+
+const $filUser   = document.querySelector("#fil-user");
+const $filEvent  = document.querySelector("#fil-event");
+const $filD1     = document.querySelector("#fil-d1");
+const $filD2     = document.querySelector("#fil-d2");
+const $filAplic  = document.querySelector("#fil-aplicar");
+const $filLimpar = document.querySelector("#fil-limpar");
+
+const $expCSV = document.querySelector("#audit-export-csv");
+const $expJSON= document.querySelector("#audit-export-json");
+const $clear  = document.querySelector("#audit-clear");
+
+btnAuditOpen?.addEventListener("click", ()=> { renderAudit(); $auditModal?.showModal(); });
+$auditClose?.addEventListener("click", ()=> $auditModal?.close());
+
+function getFilteredLogs(){
+  let data = ler(KEY_LOG, []);
+  const u = ($filUser.value || "").trim().toLowerCase();
+  const e = $filEvent.value || "";
+  const d1 = $filD1.value ? new Date($filD1.value + "T00:00:00") : null;
+  const d2 = $filD2.value ? new Date($filD2.value + "T23:59:59") : null;
+
+  return data.filter(item=>{
+    if(u && !(String(item.user||"").toLowerCase().includes(u))) return false;
+    if(e && item.evento !== e) return false;
+    const t = new Date(item.ts);
+    if(d1 && t < d1) return false;
+    if(d2 && t > d2) return false;
+    return true;
+  }).sort((a,b)=> new Date(b.ts)-new Date(a.ts));
+}
+
+function renderAudit(){
+  const rows = getFilteredLogs();
+  $auditTbl.innerHTML = rows.map(r=>{
+    const detalhes = [];
+    if(r.alvo) detalhes.push(`alvo=${r.alvo}`);
+    if(r.tentativas!=null) detalhes.push(`tentativas=${r.tentativas}`);
+    if(r.lang) detalhes.push(`lang=${r.lang}`);
+    if(r.scr)  detalhes.push(`scr=${r.scr}`);
+    if(r.tz)   detalhes.push(`tz=${r.tz}`);
+    const det = detalhes.join(" • ");
+    const when = new Date(r.ts).toLocaleString();
+    return `<tr>
+      <td style="padding:8px;border-bottom:1px solid #222">${when}</td>
+      <td style="padding:8px;border-bottom:1px solid #222">${r.user ?? "-"}</td>
+      <td style="padding:8px;border-bottom:1px solid #222">${r.role ?? "-"}</td>
+      <td style="padding:8px;border-bottom:1px solid #222">${r.evento}</td>
+      <td style="padding:8px;border-bottom:1px solid #222;font-size:12px;color:#ccc">${det}</td>
+    </tr>`;
+  }).join("");
+}
+
+$filAplic?.addEventListener("click", renderAudit);
+$filLimpar?.addEventListener("click", ()=>{
+  $filUser.value = "";
+  $filEvent.value= "";
+  $filD1.value   = "";
+  $filD2.value   = "";
+  renderAudit();
+});
+
+function download(filename, content, type="text/plain"){
+  const blob = new Blob([content], {type});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=> URL.revokeObjectURL(a.href), 1000);
+}
+
+$expCSV?.addEventListener("click", ()=>{
+  const rows = getFilteredLogs();
+  const header = ["ts","evento","user","role","alvo","tentativas","ua","lang","scr","tz"];
+  const csv = [header.join(",")].concat(rows.map(r=> header.map(k=>{
+    const v = (r[k] ?? "").toString().replaceAll('"','"');
+    return `"${v}"`;
+  }).join(","))).join("\n");
+  const stamp = new Date().toISOString().replace(/[:.]/g,"-");
+  download(`registro-acessos-${stamp}.csv`, csv, "text/csv");
+});
+
+$expJSON?.addEventListener("click", ()=>{
+  const rows = getFilteredLogs();
+  const stamp = new Date().toISOString().replace(/[:.]/g,"-");
+  download(`registro-acessos-${stamp}.json`, JSON.stringify(rows, null, 2), "application/json");
+});
+
+$clear?.addEventListener("click", ()=>{
+  if(confirm("Apagar TODO o registro de acessos? Esta ação não pode ser desfeita.")){
+    salvar(KEY_LOG, []);
+    renderAudit();
+  }
+});
+
+/* ================== Destaques do mês: 3 segundos ================== */
+(function(){
+  const root = document.getElementById('destaqueSlideshow');
+  if (!root) return;
+
+  const slides = Array.from(root.querySelectorAll('.destaque-slide'));
+  const dotsWrap = document.getElementById('destaqueDots');
+  const progress = document.getElementById('destaqueProgress');
+  const btnPrev = document.getElementById('destaquePrev');
+  const btnNext = document.getElementById('destaqueNext');
+  const DURATION = 5000;
+  let index = 0;
+  let timer = null;
+  let touchStartX = null;
+
+  slides.forEach((slide, i) => {
+    slide.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'destaque-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Exibir destaque ${i + 1} de ${slides.length}`);
+    dot.addEventListener('click', () => goTo(i, true));
+    dotsWrap.appendChild(dot);
+  });
+
+  const dots = Array.from(dotsWrap.children);
+
+  function animateProgress(){
+    progress.classList.remove('running');
+    void progress.offsetWidth;
+    progress.classList.add('running');
+  }
+
+  function setActive(i){
+    slides.forEach((slide, k) => {
+      const active = k === i;
+      slide.classList.toggle('active', active);
+      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+    });
+    dots.forEach((dot, k) => {
+      const active = k === i;
+      dot.classList.toggle('active', active);
+      dot.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+    animateProgress();
+  }
+
+  function next(){ index = (index + 1) % slides.length; setActive(index); }
+  function prev(){ index = (index - 1 + slides.length) % slides.length; setActive(index); }
+  function stop(){ if (timer) clearInterval(timer); timer = null; progress.classList.remove('running'); }
+  function start(){ stop(); animateProgress(); timer = setInterval(next, DURATION); }
+  function restart(){ start(); }
+  function goTo(i, reset){ index = (i + slides.length) % slides.length; setActive(index); if (reset) restart(); }
+
+  btnNext.addEventListener('click', () => { next(); restart(); });
+  btnPrev.addEventListener('click', () => { prev(); restart(); });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', start);
+  root.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') { event.preventDefault(); next(); restart(); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); prev(); restart(); }
+  });
+  root.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, {passive:true});
+  root.addEventListener('touchend', event => {
+    if (touchStartX === null) return;
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 45) delta < 0 ? next() : prev();
+    touchStartX = null;
+    restart();
+  }, {passive:true});
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+
+  start();
+})();
+
+/* ================== Galeria de fotos ================== */
+(function(){
+  const slideshow = document.getElementById('slideshow');
+  if (!slideshow) return;
+  const slides = Array.from(slideshow.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('dots');
+  const btnPrev = document.getElementById('prev');
+  const btnNext = document.getElementById('next');
+  let index = 0, timer = null, DURATION = 5000;
+
+  slides.forEach(slide => {
+    const img = slide.querySelector('img');
+    if (img && img.src) slide.style.setProperty('--bg-img', `url("${img.src}")`);
+  });
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i, true));
+    dotsWrap.appendChild(d);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function setActive(i) {
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    dots.forEach((d,k)=>d.classList.toggle('active',k===i));
+  }
+  function next(){ index=(index+1)%slides.length; setActive(index); }
+  function prev(){ index=(index-1+slides.length)%slides.length; setActive(index); }
+  function goTo(i,reset){ index=(i+slides.length)%slides.length; setActive(index); if(reset) restart(); }
+  function start(){ stop(); timer=setInterval(next,DURATION); }
+  function stop(){ if(timer) clearInterval(timer); }
+  function restart(){ stop(); start(); }
+
+  btnNext.addEventListener('click',()=>{ next(); restart(); });
+  btnPrev.addEventListener('click',()=>{ prev(); restart(); });
+  slideshow.addEventListener('mouseenter',stop);
+  slideshow.addEventListener('mouseleave',start);
+  document.addEventListener('visibilitychange',()=>{ document.hidden?stop():start(); });
+
+  start();
+})();
+</script>
   <script src="./pwa.js" defer></script>
 </body>
 </html>
